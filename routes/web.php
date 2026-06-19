@@ -49,7 +49,7 @@ use App\Http\Controllers\PaymentController;
 |
 */
 // routes/web.php
-Route::get('/vnpay-return', [PaymentController::class, 'vnpayReturn'])->name('vnpay.return');
+Route::get('/vnpay-return', [PaymentController::class, 'vnpayReturn'])->name('web.vnpay.return');
 Route::middleware("guest")->prefix("/")->group(function () {
     Route::controller(AuthController::class)->group(function () {
         Route::get('auth/google', 'redirectToGoogle')->name('auth.google');
@@ -191,7 +191,7 @@ Route::middleware("auth")->prefix("/admin")->group(function () {
     });
     Route::prefix("product_reviews")->group(function(){
         //SỬA LẠI TÊN CÁC QUYỀN NÀY VÌ ĐỌC KHÓ HIỂU
-        Route::get('admin/product-reviews', [ProductReviewController::class, 'index'])->name('admin.product_review')->middleware('checkPermission:viewReview');
+        Route::get('list', [ProductReviewController::class, 'index'])->name('admin.product_review')->middleware('checkPermission:viewReview');
         Route::get("user/{id}/reviews", [ProductReviewController::class, "userReviews"])->name("admin.product_review.user_reviews")->middleware('checkPermission:viewUserReview');
     });
     Route::prefix("brand")->group(function () {

@@ -37,7 +37,7 @@ class ProductReviewController extends Controller
 
     public function userReviews(Request $request, $id)
     {
-        $products = OrderItem::findOrFail($id);
+        $products = Product::findOrFail($id);
       
         $title = "Chi tiết người dùng đánh giá";
         array_push($this->breadcrumbs,[
@@ -52,7 +52,7 @@ class ProductReviewController extends Controller
         ]); 
         
         $breadcrumbs = $this->breadcrumbs;
-        $query = ProductReview::with(['orderItem.order.user'])->where('product_id', $id);
+        $query = ProductReview::with(['orderItem.order.user', 'comments'])->where('product_id', $id);
         $table="product_reviews";
 
         $searchText = $request->get('search_text');

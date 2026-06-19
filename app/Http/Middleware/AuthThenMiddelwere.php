@@ -18,6 +18,15 @@ class AuthThenMiddelwere
         if(!Auth::check()){
             return redirect()->route('showLogin');
         }
+
+        if (Auth::user()->status == 0) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('showLogin')->with('message', 'Tai khoan cua ban da bi khoa !');
+        }
+
         return $next($request);
     }
 }

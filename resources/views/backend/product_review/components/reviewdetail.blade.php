@@ -14,16 +14,23 @@
         </thead>
         <tbody>
             @foreach($data as $review)
+            @php
+                $orderItem = $review->orderItem;
+                $order = $orderItem?->order;
+                $user = $order?->user;
+                $variant = json_decode($orderItem?->variant ?? '[]', true);
+                $variantText = is_array($variant) && !empty($variant) ? implode(' x ', $variant) : 'Không có';
+            @endphp
             <tr>
                 <td>
                     <a type="button" class="view-user-detail" data-toggle="tooltip" data-placement="top" title="Chi tiết người dùng"
-                            data-full-name="{{ $review->orderItem->order->customer_name ?? ''}}" 
-                            data-email="{{ $review->orderItem->order->email ?? ''}}" 
-                            data-phone="{{ $review->orderItem->order->phone_number ?? ''}}" 
-                            data-address="{{ $review->orderItem->order->shipping_address ?? ''}}" 
-                            data-avatar="{{ asset($review->orderItem->order->user->avatar) ?? '' }}"
+                            data-full-name="{{ $order->customer_name ?? ''}}" 
+                            data-email="{{ $order->email ?? ''}}" 
+                            data-phone="{{ $order->phone_number ?? ''}}" 
+                            data-address="{{ $order->shipping_address ?? ''}}" 
+                            data-avatar="{{ $user?->avatar ? asset($user->avatar) : '' }}"
                             style="cursor: pointer;">
-                            {{ $review->orderItem->order->user->username }}
+                            {{ $user->username ?? $order->customer_name ?? 'Không xác định' }}
                         </a>
                 </td>
 
@@ -37,8 +44,8 @@
                         @endif
                     @endfor
                 </td>
-                <td style="text-align: center;">BND-{{ $review->orderItem->order_id }}</td>
-                <td style="width: 150px;">Lựa chọn : {{implode(" x ",json_decode($review->orderitem->variant, true))}} </td>
+                <td style="text-align: center;">BND-{{ $orderItem->order_id ?? '' }}</td>
+                <td style="width: 150px;">Lựa chọn : {{ $variantText }} </td>
                 <td>{{ $review->created_at->format('d/m/Y') }}</td>
                 <td style="width: 200px;">
                     @if($review->comments->isNotEmpty())
@@ -123,4 +130,3 @@
         </div>
     </div>
 </div>
-
